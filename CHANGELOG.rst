@@ -7,6 +7,11 @@ distribution. The sections below describe changes in each plugin release.
 Unreleased
 ----------
 
+* Add explicit MQMAS regularization scans with retained MQMAS-only and joint
+  fits, readable notebook comparisons and selection without refitting. Preserve
+  RMS definitions, exact fractions, numerical failures and source provenance.
+  (`#225 <https://github.com/spectrochempy/spectrochempy_nmr/pull/225>`_)
+
 * Show Czjzek fit results and individual stages directly in notebooks and
   consoles, with optimizer status, indexed parameters, objective, elapsed time
   and exact RF propagation counts. Preserve numerical results and both stages.
