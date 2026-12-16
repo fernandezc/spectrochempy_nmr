@@ -7,6 +7,10 @@ distribution. The sections below describe changes in each plugin release.
 Unreleased
 ----------
 
+* Display ``scp.nmr.Experiment`` directly in notebooks with acquisition metadata,
+  dataset shape and validation messages. Keep ``summary()`` for plain text.
+  (`#230 <https://github.com/spectrochempy/spectrochempy_nmr/pull/230>`_)
+
 0.8.0rc3 (release candidate)
 ----------------------------
 
