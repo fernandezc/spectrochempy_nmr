@@ -4,22 +4,16 @@ Changelog
 This changelog covers the independently versioned ``spectrochempy-nmr``
 distribution. The sections below describe changes in each plugin release.
 
-Unreleased
-----------
+0.8.0rc4 (release candidate)
+----------------------------
+
+This candidate includes the changes from 0.8.0rc1 through 0.8.0rc3.
+The matching Core candidate is SpectroChemPy ``1.5.0rc3``.
+Existing workflows retain their previous Core requirements.
 
 * Display ``scp.nmr.Experiment`` directly in notebooks with acquisition metadata,
   dataset shape and validation messages. Keep ``summary()`` for plain text.
   (`#230 <https://github.com/spectrochempy/spectrochempy_nmr/pull/230>`_)
-
-0.8.0rc3 (release candidate)
-----------------------------
-
-This candidate contains the cumulative changes from 0.8.0rc1 and 0.8.0rc2,
-including the gallery manifest correction required for PyPI publication.
-It is qualified against SpectroChemPy ``1.5.0rc2`` for the
-new Python fitting and complex-profile interfaces. Existing workflows retain
-their previous Core requirements. Install the candidate explicitly; it does
-not replace the stable release or stable documentation by default.
 
 * Register the synthetic complex-profile example in the public gallery
   manifest and execute it without downloaded data when the matching Core

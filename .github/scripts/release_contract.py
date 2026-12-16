@@ -26,6 +26,8 @@ def describe(version):
             "1.5.0rc1"
             if version == "0.8.0rc1"
             else "1.5.0rc2"
+            if version in {"0.8.0rc2", "0.8.0rc3"}
+            else "1.5.0rc3"
             if candidate
             else "1.5.0"
         ),
@@ -46,7 +48,7 @@ def version_key(version):
 def describe_build(version):
     """Qualify development artifacts without assigning a production route."""
     if isinstance(version, str) and DEVELOPMENT_VERSION.fullmatch(version):
-        return {"version": version, "core": "1.5.0rc2"}
+        return {"version": version, "core": "1.5.0rc3"}
     return describe(version)
 
 

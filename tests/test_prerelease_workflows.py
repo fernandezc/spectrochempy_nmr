@@ -47,6 +47,7 @@ def event(version="0.8.0rc1"):
         ("0.8.0rc1", "prerelease"),
         ("0.8.0rc2", "prerelease"),
         ("0.8.0rc3", "prerelease"),
+        ("0.8.0rc4", "prerelease"),
         ("0.8.0", "main"),
     ],
 )
@@ -61,6 +62,7 @@ def test_canonical_published_routes(version, label):
         ("0.8.0rc1", "1.5.0rc1"),
         ("0.8.0rc2", "1.5.0rc2"),
         ("0.8.0rc3", "1.5.0rc2"),
+        ("0.8.0rc4", "1.5.0rc3"),
         ("0.8.0", "1.5.0"),
     ],
 )
@@ -109,11 +111,15 @@ def test_candidate_metadata_and_ci_are_consistent():
     recipe = yaml.safe_load((ROOT / "recipe.yaml").read_text())
     assert "version" in project["project"]["dynamic"]
     assert "version" not in project["project"]
-    assert recipe["context"]["version"] == "0.8.0rc3"
+    assert recipe["context"]["version"] == "0.8.0rc4"
     assert "spectrochempy>=1.1.0,<2" in project["project"]["dependencies"]
     ci = yaml.safe_load((ROOT / ".github/workflows/test.yml").read_text())
     candidate = ci["jobs"]["candidate-core"]
-    assert candidate["strategy"]["matrix"]["core-version"] == ["1.5.0rc1", "1.5.0rc2"]
+    assert candidate["strategy"]["matrix"]["core-version"] == [
+        "1.5.0rc1",
+        "1.5.0rc2",
+        "1.5.0rc3",
+    ]
     commands = "\n".join(step.get("run", "") for step in candidate["steps"])
     assert '"spectrochempy==${{ matrix.core-version }}" dist/*.whl' in commands
     assert '"spectrochempy==${{ matrix.core-version }}" dist/*.tar.gz' in commands
@@ -324,7 +330,7 @@ def test_workflows_only_expose_candidate_docs_after_publication():
     )
 
 
-@pytest.mark.parametrize("candidate", ["0.8.0rc1", "0.8.0rc2", "0.8.0rc3"])
+@pytest.mark.parametrize("candidate", ["0.8.0rc1", "0.8.0rc2", "0.8.0rc3", "0.8.0rc4"])
 def test_prerelease_docs_context_uses_exact_candidate_and_banner(
     monkeypatch, candidate
 ):
@@ -385,7 +391,7 @@ def test_manual_build_policy_preserves_artifact_version(version):
     if ".dev" in version:
         assert policy.describe_build(version) == {
             "version": version,
-            "core": "1.5.0rc2",
+            "core": "1.5.0rc3",
         }
         with pytest.raises(ValueError):
             policy.published(event(version))
@@ -423,7 +429,7 @@ def test_workflow_policy_distinguishes_development_builds(tmp_path, event_name):
     if event_name == "workflow_dispatch":
         assert result.returncode == 0, result.stderr
         assert "version=0.8.0rc2.dev5" in output.read_text()
-        assert "core=1.5.0rc2" in output.read_text()
+        assert "core=1.5.0rc3" in output.read_text()
     else:
         assert result.returncode != 0
 
