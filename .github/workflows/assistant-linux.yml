@@ -1,0 +1,48 @@
+name: Assistant Linux tests
+
+on:
+  push:
+    branches: [dev/assistant]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nmr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: fernandezc/spectrochempy
+          ref: dev/assistant
+          path: core
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch official version tags for both source builds
+        run: |
+          git fetch https://github.com/spectrochempy/spectrochempy_nmr.git "refs/tags/spectrochempy-nmr-v*:refs/tags/spectrochempy-nmr-v*"
+          git -C core fetch https://github.com/spectrochempy/spectrochempy.git "refs/tags/spectrochempy-v*:refs/tags/spectrochempy-v*"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: ./core/.github/actions/verified-pip
+      - name: Install the two development checkouts
+        run: |
+          git -C core rev-parse HEAD
+          python -m pip install pytest ./core .
+      - name: Test synthetic FFTs and processing
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python -m pytest -q tests/test_fft_encodings.py tests/test_fft_prevalidation_compatibility.py
+          python -m pytest -q tests/test_experiment.py -k synthetic_fid
