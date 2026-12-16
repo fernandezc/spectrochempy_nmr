@@ -41,7 +41,7 @@ the NMR plugin with conda / mamba
 <https://www.spectrochempy.fr/stable/gettingstarted/install/install_adds.html#install-adds-plugins>`_,
 then continue below.
 
-Test the 0.8.0rc3 candidate
+Test the 0.8.0rc4 candidate
 ---------------------------
 
 Install the published candidate explicitly in a separate test environment.
@@ -50,14 +50,14 @@ guides require Core ``1.5.0rc2`` or later:
 
 .. code-block:: console
 
-   python -m pip install "spectrochempy==1.5.0rc2" "spectrochempy-nmr==0.8.0rc3"
+   python -m pip install "spectrochempy==1.5.0rc3" "spectrochempy-nmr==0.8.0rc4"
    python -m pip check
 
 With Conda or mamba, opt into the candidate channel:
 
 .. code-block:: console
 
-   conda install -c spectrocat/label/prerelease -c spectrocat -c conda-forge spectrochempy=1.5.0rc2 spectrochempy-nmr=0.8.0rc3
+   conda install -c spectrocat/label/prerelease -c spectrocat -c conda-forge spectrochempy=1.5.0rc3 spectrochempy-nmr=0.8.0rc4
 
 A normal installation continues to select stable releases. The documentation
 version menu exposes ``prerelease`` once its first build is available; selecting
@@ -68,8 +68,8 @@ Use the latest development documentation
 
 The ``latest`` documentation covers changes made after the published
 candidate. Use it only with a matching development installation. For the
-features included in NMR ``0.8.0rc3``, the explicit candidate installation
-above supplies the corresponding Core ``1.5.0rc2`` helpers.
+features included in NMR ``0.8.0rc4``, the explicit candidate installation
+above supplies the corresponding Core ``1.5.0rc3`` helpers.
 
 To try them, use a separate test environment with Python 3.11 or newer and
 Git installed. Clone the NMR repository, then install it together with the

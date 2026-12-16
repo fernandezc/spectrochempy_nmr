@@ -137,7 +137,7 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.13"]
-        core-version: ["1.5.0rc1", "1.5.0rc2"]
+        core-version: ["1.5.0rc1", "1.5.0rc2", "1.5.0rc3"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -152,7 +152,7 @@ jobs:
           python -m pip install "spectrochempy==${{ matrix.core-version }}" dist/*.whl pytest pytest-doctestplus zstandard
           python -m pip check
           python -I -c "from importlib.metadata import version; import spectrochempy as scp; assert version('spectrochempy') == '${{ matrix.core-version }}'; assert scp.nmr.CentralTransitionModel"
-          if [ "${{ matrix.core-version }}" = "1.5.0rc2" ]; then
+          if [ "${{ matrix.core-version }}" != "1.5.0rc1" ]; then
             python -I -c "import spectrochempy as scp; assert all(callable(getattr(scp, name, None)) for name in ('complex_lorentzian', 'complex_gaussian', 'complex_voigt', 'complex_pseudovoigt'))"
           fi
       - name: Qualify public fitting, processing and import contracts
