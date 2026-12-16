@@ -1566,7 +1566,27 @@ class TestProcess2D:
 
 
 class TestSummaryAndRepr:
-    """Test summary() and __repr__."""
+    """Test text and rich representations."""
+
+    def test_html_fid(self):
+        fid = _make_synthetic_vendor_fid(nucleus="<b>1H</b>")
+        exp = Experiment(fid)
+        before = exp.summary()
+        html = exp._repr_html_()
+        assert "NMR Experiment" in html
+        assert "&lt;b&gt;1H&lt;/b&gt;" in html
+        assert "<b>1H</b>" not in html
+        assert "shape" in html and "64" in html
+        assert "QSIM" in html and "time" in html
+        assert exp.summary() == before
+        assert exp.dataset is fid
+
+    def test_html_multiple_datasets(self):
+        exp = Experiment([scp.NDDataset(np.zeros(n)) for n in (100, 200)])
+        html = exp._repr_html_()
+        assert "first dataset shape" in html and "100" in html
+        assert "datasets" in html and "Diagnostics" in html
+        assert "metadata checks" in html
 
     @pytest.mark.skipif(not _has_topspin_1d(), reason="TopSpin 1D data missing")
     def test_summary_fid(self):

@@ -2248,30 +2248,59 @@ class Experiment:
     # Summary and representation
     # ------------------------------------------------------------------
 
-    def summary(self) -> str:
-        """Return a concise human-readable summary of the experiment."""
-        lines = ["NMR Experiment"]
-        lines.append(f"  dimensions: {self.ndim}")
-        lines.append(f"  source kind: {self.source_kind}")
-        lines.append(f"  domain: {' × '.join(self.domains)}")
+    def _summary_fields(self) -> list[tuple[str, str]]:
+        fields = [
+            ("dimensions", str(self.ndim)),
+            ("source kind", self.source_kind),
+            ("domain", " × ".join(self.domains)),
+        ]
         if self.nuclei:
-            lines.append(f"  nuclei: {' × '.join(self.nuclei)}")
+            fields.append(("nuclei", " × ".join(self.nuclei)))
         if self.encoding:
-            lines.append(f"  encoding: {' × '.join(self.encoding)}")
-        lines.append(f"  processable: {'yes' if self.is_processable else 'no'}")
+            fields.append(("encoding", " × ".join(self.encoding)))
+        fields.append(("processable", "yes" if self.is_processable else "no"))
         if self._supports_tppi_fft:
-            lines.append("  public processing: TPPI FFT")
+            fields.append(("public processing", "TPPI FFT"))
         elif self._supports_qf_fft:
-            lines.append("  public processing: normalized 2D QF FFT only")
+            fields.append(("public processing", "normalized 2D QF FFT only"))
         elif self._supports_states_fft:
-            lines.append(
-                f"  public processing: normalized {self.encoding[0]} 2D FFT only"
+            fields.append(
+                ("public processing", f"normalized {self.encoding[0]} 2D FFT only")
             )
         elif self._supports_echo_antiecho_fft:
-            lines.append("  public processing: echo/anti-echo FFT")
+            fields.append(("public processing", "echo/anti-echo FFT"))
         elif self.ndim >= 2:
-            lines.append("  public processing: 1D only")
-        return "\n".join(lines)
+            fields.append(("public processing", "1D only"))
+        return fields
+
+    def summary(self) -> str:
+        """Return a concise human-readable summary of the experiment."""
+        lines = [f"  {key}: {value}" for key, value in self._summary_fields()]
+        return "\n".join(["NMR Experiment", *lines])
+
+    def _repr_html_(self) -> str:
+        """Display acquisition metadata without rendering the underlying arrays."""
+        from spectrochempy_nmr._result_display import _result_html
+
+        fields = self._summary_fields()
+        shape = " × ".join(map(str, self.dataset.shape))
+        if self.is_multi_dataset:
+            fields.extend(
+                [
+                    ("datasets", str(len(self._datasets))),
+                    ("first dataset shape", shape),
+                ]
+            )
+        else:
+            fields.append(("shape", shape))
+        report = self.validate()
+        errors, warnings = report.errors, report.warnings
+        diagnostics = [("Error", message) for message in errors]
+        diagnostics.extend(("Warning", message) for message in warnings)
+        if diagnostics:
+            counts = f"Errors: {len(errors)} · Warnings: {len(warnings)}"
+            fields.append(("metadata checks", counts))
+        return _result_html("NMR Experiment", fields, (), diagnostics)
 
     def __repr__(self) -> str:
         kind = self.source_kind
