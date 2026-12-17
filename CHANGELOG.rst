@@ -9,6 +9,7 @@ Unreleased
 
 * Ship type declarations for editor completion of ``scp.nmr`` with a Core
   version that exposes the plugin namespace in its root stub.
+  (`#232 <https://github.com/spectrochempy/spectrochempy_nmr/pull/232>`_)
 
 0.8.0rc4 (release candidate)
 ----------------------------
