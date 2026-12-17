@@ -4,6 +4,12 @@ Changelog
 This changelog covers the independently versioned ``spectrochempy-nmr``
 distribution. The sections below describe changes in each plugin release.
 
+Unreleased
+----------
+
+* Ship type declarations for editor completion of ``scp.nmr`` with a Core
+  version that exposes the plugin namespace in its root stub.
+
 0.8.0rc4 (release candidate)
 ----------------------------
 

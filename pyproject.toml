@@ -50,4 +50,4 @@ extend-exclude = ["tests/data"]
 official-plugin = true
 
 [tool.setuptools.package-data]
-spectrochempy_nmr = ["sequences/*.seq"]
+spectrochempy_nmr = ["sequences/*.seq", "_namespace.pyi", "py.typed"]
