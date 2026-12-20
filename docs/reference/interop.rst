@@ -163,7 +163,7 @@ serialized ``topspin-xfb-v1`` plan captured from a matching native read:
 
 .. code-block:: python
 
-   native = scp.read_topspin(
+   native = scp.nmr.read(
        "native/ser", local_only=True,
        remove_digital_filter=False, remove_dc_offset=False,
    )

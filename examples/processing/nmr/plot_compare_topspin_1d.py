@@ -11,8 +11,8 @@ uses no apodization. Its processing size sets the FFT grid for this example.
 import spectrochempy as scp
 
 path = "nmrdata/bruker/tests/nmr/topspin_1d"
-fid = scp.nmr.read_topspin(path, expno=1, remove_digital_filter=True)
-reference = scp.nmr.read_topspin(path, expno=1, procno=1)
+fid = scp.nmr.read(path, expno=1, remove_digital_filter=True)
+reference = scp.nmr.read(path, expno=1, procno=1)
 
 # %%
 # Apply the recorded phase after the FFT. Scale each real spectrum by its

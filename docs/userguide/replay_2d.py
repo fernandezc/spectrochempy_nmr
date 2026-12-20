@@ -43,7 +43,7 @@
 # %%
 import spectrochempy as scp
 
-fid = scp.nmr.read_topspin(
+fid = scp.nmr.read(
     scp.preferences.datadir / "nmrdata/bruker/tests/nmr/topspin_2d/1/ser",
     remove_digital_filter=False,
     remove_dc_offset=False,

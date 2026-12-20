@@ -49,7 +49,7 @@
 import spectrochempy as scp
 
 path = scp.preferences.datadir / "nmrdata/bruker/tests/nmr/topspin_2d/1/ser"
-fid = scp.nmr.read_topspin(path)
+fid = scp.nmr.read(path)
 print(fid.meta.interrupted_states_tppi, fid.meta.tdeff[-2])
 spectrum = scp.nmr.Experiment(fid).process(replay="topspin")
 rr = scp.nmr.Experiment(spectrum).rr()
@@ -105,6 +105,6 @@ _ = rr.plot(
 #
 #    import spectrochempy as scp
 #
-#    fid = scp.nmr.read_topspin("path/to/nus/ser")
+#    fid = scp.nmr.read("path/to/nus/ser")
 #    print(fid.meta.bruker_nus)
 #    f2 = fid.fft(dim="x")
