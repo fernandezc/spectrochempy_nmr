@@ -203,7 +203,7 @@ result = scp.nmr.autophase(
 # TopSpin ``efp`` run in the same experiment:
 
 # %% tags=["skip-execution"]
-fid = scp.nmr.read_topspin(
+fid = scp.nmr.read(
     "experiment/1/fid", remove_digital_filter=False, remove_dc_offset=False
 )
 spectrum = scp.nmr.Experiment(fid).process(replay="topspin")
@@ -227,7 +227,7 @@ spectrum = scp.nmr.Experiment(fid).process(replay="topspin")
 # filter during import, reread the original FID before using PKNL.
 
 # %% tags=["skip-execution"]
-fid = scp.nmr.read_topspin(
+fid = scp.nmr.read(
     "experiment/80/fid", remove_digital_filter=False, remove_dc_offset=False
 )
 spectrum = scp.nmr.Experiment(fid).process(

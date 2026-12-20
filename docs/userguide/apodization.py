@@ -49,7 +49,7 @@
 # %%
 import spectrochempy as scp
 
-fid = scp.nmr.read_topspin(
+fid = scp.nmr.read(
     "nmrdata/bruker/tests/nmr/topspin_1d/1/fid", remove_digital_filter=True
 )
 exponential, exponential_window = fid.em(lb=30.0, retapod=True)

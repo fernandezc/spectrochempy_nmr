@@ -40,7 +40,7 @@ import spectrochempy as scp
 # missing sign of the indirect frequency.
 
 # %% tags=["skip-execution"]
-fid = scp.nmr.read_topspin("path/to/qf-cosy/ser")
+fid = scp.nmr.read("path/to/qf-cosy/ser")
 spectrum = scp.nmr.Experiment(fid).process(replay="topspin")
 
 # %% [raw] raw_mimetype="text/restructuredtext"
@@ -56,7 +56,7 @@ spectrum = scp.nmr.Experiment(fid).process(replay="topspin")
 # The plugin handles the branch order and Fourier sign.
 
 # %% tags=["skip-execution"]
-fid = scp.nmr.read_topspin("path/to/states/ser", remove_digital_filter=True)
+fid = scp.nmr.read("path/to/states/ser", remove_digital_filter=True)
 f2 = fid.fft(dim="x")
 spectrum = f2.fft(dim="y")
 
@@ -72,7 +72,7 @@ spectrum = f2.fft(dim="y")
 # The plugin applies the sign correction when the mode is States-TPPI.
 
 # %% tags=["skip-execution"]
-fid = scp.nmr.read_topspin("path/to/states-tppi/ser", remove_digital_filter=True)
+fid = scp.nmr.read("path/to/states-tppi/ser", remove_digital_filter=True)
 spectrum = fid.fft(dim="x").fft(dim="y")
 
 # %% [raw] raw_mimetype="text/restructuredtext"
@@ -87,7 +87,7 @@ spectrum = fid.fft(dim="x").fft(dim="y")
 # imaginary parts as for States and transformed along F1.
 
 # %% tags=["skip-execution"]
-fid = scp.nmr.read_topspin("path/to/echo-antiecho/ser")
+fid = scp.nmr.read("path/to/echo-antiecho/ser")
 spectrum = scp.nmr.Experiment(fid).process(digital_filter="phase")
 
 # %% [raw] raw_mimetype="text/restructuredtext"

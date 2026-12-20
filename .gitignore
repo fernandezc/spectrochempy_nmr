@@ -7,3 +7,6 @@ build/
 dist/
 baseline-core/
 baseline-wheels/
+
+# Generated notebooks
+*.ipynb
