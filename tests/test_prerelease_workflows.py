@@ -111,7 +111,7 @@ def test_candidate_metadata_and_ci_are_consistent():
     recipe = yaml.safe_load((ROOT / "recipe.yaml").read_text())
     assert "version" in project["project"]["dynamic"]
     assert "version" not in project["project"]
-    assert recipe["context"]["version"] == "0.8.0rc4"
+    assert recipe["context"]["version"] == "0.8.0"
     assert "spectrochempy>=1.1.0,<2" in project["project"]["dependencies"]
     ci = yaml.safe_load((ROOT / ".github/workflows/test.yml").read_text())
     candidate = ci["jobs"]["candidate-core"]

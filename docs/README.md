@@ -41,17 +41,14 @@ python -m sphinx -W --keep-going -b html docs docs/_build/html
 Replace ``<compatible-core-version>`` with the deployed core documentation
 version selected for that release; final-release mode refuses moving
 documentation aliases. Final NMR release tags default to the versioned
-core 1.4.0 documentation. Activate and
+core 1.5.0 documentation. Activate and
 build that core tag on Read the Docs before publishing the tagged NMR docs.
 
 ## Opt-in prerelease documentation
 
-NMR 0.8.0rc4 is prepared against Core 1.5.0rc3, pinned by exact version
-in `requirements-rtd.txt`. Publish Core RC3 before building the NMR release
-documentation or running its remote RC3 qualification. Older stable documentation
-keeps its own release requirements; the global minimum Core requirement of
-the plugin is unchanged. The new Python fitting interface still requires the
-Core 1.5 API. Final NMR qualification must use the final Core before publication.
+NMR 0.8.0 release documentation uses Core 1.5.0, pinned in
+`requirements-rtd.txt`. Older stable documentation keeps its own release
+requirements; the global minimum Core requirement remains unchanged.
 
 A published GitHub RC must have a canonical `spectrochempy-nmr-v<version>`
 tag, for example `spectrochempy-nmr-v0.8.0rc4`, and `prerelease=true`. The package jobs validate that agreement; Conda
