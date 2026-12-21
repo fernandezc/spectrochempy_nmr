@@ -7,16 +7,16 @@ distribution. The sections below describe changes in each plugin release.
 Unreleased
 ----------
 
+0.8.0
+-----
+
 * Ship type declarations for editor completion of ``scp.nmr`` with a Core
   version that exposes the plugin namespace in its root stub.
   (`#232 <https://github.com/spectrochempy/spectrochempy_nmr/pull/232>`_)
 
-0.8.0rc4 (release candidate)
-----------------------------
-
-This candidate includes the changes from 0.8.0rc1 through 0.8.0rc3.
-The matching Core candidate is SpectroChemPy ``1.5.0rc3``.
-Existing workflows retain their previous Core requirements.
+This release consolidates the 0.8.0 candidate cycle and targets
+SpectroChemPy ``1.5.0``. Existing workflows retain their previous
+Core requirements.
 
 * Display ``scp.nmr.Experiment`` directly in notebooks with acquisition metadata,
   dataset shape and validation messages. Keep ``summary()`` for plain text.
