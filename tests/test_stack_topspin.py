@@ -1,7 +1,9 @@
 """Stacking TopSpin traces retains aligned numeric acquisition coordinates."""
 
 import numpy as np
+import pytest
 import spectrochempy as scp
+from spectrochempy.utils.exceptions import DimensionsCompatibilityError
 
 
 def test_stack_topspin_with_structured_metadata():
@@ -39,3 +41,17 @@ def test_stack_topspin_with_structured_metadata():
     np.testing.assert_array_equal(coords["p1"].data, [100, 100, 300, 100])
     np.testing.assert_array_equal(coords["ns"].data, [1, 2, 3, 4])
     assert fids[1].meta.acquisition["scan_counts"]["completed"] == 2
+
+
+def test_concatenate_keeps_topspin_channels_separate():
+    spectrum = scp.NDDataset(
+        np.ones((2, 3, 4), dtype=complex), dims=["c", "y", "x"], origin="topspin"
+    )
+    spectrum.meta.acquisition = {"encoding": "States"}
+
+    with pytest.raises(DimensionsCompatibilityError, match="NMR channel axis"):
+        scp.concatenate(spectrum, spectrum, axis=0)
+
+    joined = scp.concatenate(spectrum, spectrum, axis=1)
+    assert joined.shape == (2, 6, 4)
+    assert joined.dims == ["c", "y", "x"]

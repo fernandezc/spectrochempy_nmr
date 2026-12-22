@@ -313,9 +313,18 @@ def _nmr_concat_extract_metadata(datasets):
 
 
 def _nmr_concat_postprocess(out, datasets, **kwargs):
-    """Attach TopSpin metadata coordinates to a series of single traces."""
+    """Preserve TopSpin channels and attach acquisition-series coordinates."""
     from spectrochempy.core.dataset.coord import Coord  # noqa: PLC0415
     from spectrochempy.core.dataset.coordset import CoordSet  # noqa: PLC0415
+    from spectrochempy.utils.exceptions import DimensionsCompatibilityError  # noqa: PLC0415
+
+    first = datasets[0]
+    if first.origin == "topspin" and "c" in first.dims:
+        axis = first.dims.index("c")
+        if out.shape[axis] != first.shape[axis]:
+            raise DimensionsCompatibilityError(
+                "Cannot concatenate TopSpin datasets along the NMR channel axis."
+            )
 
     metacoords = kwargs.get("metacoords", {})
     if metacoords and out.shape[0] == len(datasets):
